@@ -1,1 +1,26 @@
+name: Build HwakBot PvP
 
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build plugin
+        run: gradle clean build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HwakBot-PvP
+          path: build/libs/*.jar
